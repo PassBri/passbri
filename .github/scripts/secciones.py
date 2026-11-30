@@ -71,7 +71,8 @@ def guardar(nombre, w, h, cuerpo, alt):
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(alt)}">'
            f'<g font-family="{FAM}">{cuerpo}</g></svg>')
     open(f'{OUT}/{nombre}.svg', 'w', encoding='utf-8').write(svg)
-    cairosvg.svg2png(bytestring=svg.encode(), write_to=os.devnull)
+    if os.environ.get('PREVIEW_DIR'):
+        cairosvg.svg2png(bytestring=svg.encode(), write_to=os.path.join(os.environ['PREVIEW_DIR'], f'{nombre}.png'))
 
 
 def img64(ruta, px):
@@ -88,7 +89,7 @@ def img64(ruta, px):
 def metricas():
     W, H = 1200, 170
     datos = [('22', 'años en el aula', 'educación pública colombiana', AZUL),
-             ('4', 'productos digitales', 'web, Android y Word', ORO),
+             ('8', 'proyectos en marcha', 'web, Android, iPhone y Word', ORO),
              ('+30', 'deportes', 'en LordTraining', MAG),
              ('PDI', 'modelo propio', 'de periodización', LILA)]
     col = W / 4; c = fondo(W, H)
@@ -142,10 +143,13 @@ def encabezado(nombre, num, titulo, frase):
 
 
 # ---------- 4. Tarjetas de proyecto ----------
-def proyecto(nombre, icono, titulo, sub, desc, tecs, cta, acento, acento2):
+def proyecto(nombre, icono, titulo, sub, desc, tecs, cta, acento, acento2, nuevo=False):
     W, H = 600, 400
     c = fondo(W, H, acento, cx='85%')
     c += f'<g clip-path="url(#c)"><circle cx="{W-40}" cy="40" r="190" fill="url(#halo)"/></g>'
+    if nuevo:
+        c += (f'<rect x="{W-128}" y="40" width="88" height="28" rx="14" fill="{acento2}"/>'
+              f'<text x="{W-84}" y="59" text-anchor="middle" font-size="13" letter-spacing="2" font-weight="700" fill="#0a1530">NUEVO</text>')
     c += (f'<rect x="40" y="40" width="96" height="96" rx="24" fill="#ffffff" fill-opacity=".04" stroke="{acento}" stroke-opacity=".35"/>'
           f'<image href="{icono}" x="48" y="48" width="80" height="80"/>')
     c += (f'<text x="160" y="84" font-size="34" font-weight="600" fill="{TXT}">{esc(titulo)}</text>'
@@ -166,15 +170,27 @@ def proyecto(nombre, icono, titulo, sub, desc, tecs, cta, acento, acento2):
 
 def proyectos():
     base = f'{REPO}/assets/proyectos'
-    proyecto('p-romus', img64(f'{base}/romus.svg', 160), 'Romus', 'Asistente de voz para Word',
-             'Dices «Ok Romus» y lee, corrige, resume, redacta y da formato a tus documentos. Funciona con Claude, GPT, Gemini o una IA local.',
-             [('Office.js', '#2b8cff'), ('JavaScript', ORO), ('IA de voz', MAG)], 'Ver repositorio', AZUL, AZUL)
+    proyecto('p-suroute', img64(f'{base}/suroute.png', 160), 'SuRoute', 'Ruta a la Cima · My Summit',
+             'Tu vida como una montaña: un símbolo por año y la Brújula 1·9·81, que baja tu propósito hasta lo que haces hoy.',
+             [('Web', '#d9a441'), ('Android', '#c0573e'), ('iPhone', LILA)], 'Abrir suroute.com', '#d9a441', '#e2b65a', nuevo=True)
     proyecto('p-lordtraining', img64(f'{base}/lordtraining.png', 160), 'LordTraining', 'Periodización deportiva · SaaS',
              'Plataforma basada en mi modelo PDI: cinco metodologías de periodización, control de carga ACWR, más de 30 deportes y módulo de scouting.',
              [('SaaS', AZUL), ('Ciencias del deporte', ORO), ('ACWR', MAG)], 'Visitar lordtraining.com', ORO, ORO)
-    proyecto('p-rutacima', img64(f'{base}/rutacima.png', 160), 'Ruta a la Cima', 'App de desarrollo personal',
-             'Tu vida hasta los 120 años, vista año por año y día por día. El método Ruta a la Cima en el celular: 7 fases × 6 ejes, con versión web conectada.',
-             [('Android', '#d9a441'), ('Kotlin', LILA), ('Jetpack Compose', '#c0573e')], 'Ver repositorio', '#d9a441', '#e2b65a')
+    proyecto('p-piar', img64(f'{base}/piar.png', 160), 'PIAR', 'Inclusión educativa · Decreto 1421',
+             'Gestión del Plan Individual de Ajustes Razonables. Los docentes llenan el PIAR e imprimen los anexos y los informes de seguimiento.',
+             [('React', '#61dafb'), ('Node · Express', '#8cc84b'), ('PostgreSQL', '#6f9ed6')], 'Ver repositorio', '#b8c2cf', '#d5dce5', nuevo=True)
+    proyecto('p-rutafinanciera', img64(f'{base}/rutafinanciera.png', 160), 'Ruta Financiera', 'Videojuego de educación financiera',
+             'Un senderista escapa de la deuda y sube la montaña en 8 mundos inspirados en Santander. Cada paso enseña una decisión financiera real.',
+             [('HTML5 Canvas', '#e8663d'), ('JavaScript', ORO), ('Para el aula', '#62c98a')], 'Jugar ahora', '#f2b33d', '#f2b33d', nuevo=True)
+    proyecto('p-romus', img64(f'{base}/romus.svg', 160), 'Romus', 'Asistente de voz para Word',
+             'Dices «Ok Romus» y lee, corrige, resume, redacta y da formato a tus documentos. Funciona con Claude, GPT, Gemini o una IA local.',
+             [('Office.js', '#2b8cff'), ('JavaScript', ORO), ('IA de voz', MAG)], 'Ver repositorio', AZUL, AZUL)
+    proyecto('p-tramadeaqui', img64(f'{base}/tramadeaqui.png', 160), 'Trama de Aquí', 'Bolsos de lona de Santander',
+             'Tienda de bolsos estampados con los pueblos, paisajes, sabores y cultura de Santander. «Lleva tu tierra contigo».',
+             [('Tienda web', '#5f9c6e'), ('Pago Nequi', '#e0703e'), ('PWA', '#efe3c8')], 'Ver repositorio', '#6fae7c', '#8cc79a', nuevo=True)
+    proyecto('p-gatoarisco', img64(f'{base}/gatoarisco.png', 160), 'Gatoarisco', 'Tienda · Estilo con garra',
+             'Pines, stickers, parches, ropa y llaveros. Se instala como app, tiene lanzamientos con cuenta regresiva y un programa de embajadores.',
+             [('PWA', '#6fdac6'), ('Supabase', '#3ecf8e'), ('Pago Nequi', '#e0703e')], 'Visitar la tienda', '#6fdac6', '#6fdac6', nuevo=True)
     proyecto('p-eggchecker', img64(f'{base}/eggchecker.png', 160), 'EggChecker', 'Gestión avícola · SENA ADSO',
              'Plataforma desarrollada en equipo con backend en FastAPI y app Android. Lidero la documentación de ingeniería de software bajo normas ISO/IEC/IEEE.',
              [('Python · FastAPI', '#2bb3a0'), ('Kotlin', LILA), ('Documentación', ORO)], 'Ver repositorio', '#f5c242', '#f5c242')

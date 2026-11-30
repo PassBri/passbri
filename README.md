@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/web/metricas.svg" width="100%" alt="22 años en el aula pública; 4 productos digitales; más de 30 deportes en LordTraining; PDI, modelo propio de periodización.">
+  <img src="assets/web/metricas.svg" width="100%" alt="22 años en el aula pública; 8 proyectos en marcha; más de 30 deportes en LordTraining; PDI, modelo propio de periodización.">
 </p>
 
 <p align="center">
@@ -15,11 +15,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PassBri/romus"><img src="assets/web/p-romus.svg" width="49%" alt="Romus: asistente de voz con IA para Word. Ver repositorio."></a>
+  <a href="https://suroute.com"><img src="assets/web/p-suroute.svg" width="49%" alt="SuRoute: app del método Ruta a la Cima para web, Android e iPhone. Abrir suroute.com."></a>
   <a href="https://lordtraining.com"><img src="assets/web/p-lordtraining.svg" width="49%" alt="LordTraining: plataforma de periodización deportiva. Visitar lordtraining.com."></a>
 </p>
 <p align="center">
-  <a href="https://github.com/PassBri/rutacima"><img src="assets/web/p-rutacima.svg" width="49%" alt="Ruta a la Cima: app de desarrollo personal. Ver repositorio."></a>
+  <a href="https://github.com/PassBri/piar"><img src="assets/web/p-piar.svg" width="49%" alt="PIAR: gestión del Plan Individual de Ajustes Razonables, Decreto 1421. Ver repositorio."></a>
+  <a href="https://passbri.github.io/gamerutaf/"><img src="assets/web/p-rutafinanciera.svg" width="49%" alt="Ruta Financiera: videojuego de educación financiera. Jugar ahora."></a>
+</p>
+<p align="center">
+  <a href="https://github.com/PassBri/romus"><img src="assets/web/p-romus.svg" width="49%" alt="Romus: asistente de voz con IA para Word. Ver repositorio."></a>
+  <a href="https://github.com/PassBri/tramadeaqui"><img src="assets/web/p-tramadeaqui.svg" width="49%" alt="Trama de Aquí: tienda de bolsos de lona con diseños de Santander. Ver repositorio."></a>
+</p>
+<p align="center">
+  <a href="https://passbri.github.io/gatoarisco/"><img src="assets/web/p-gatoarisco.svg" width="49%" alt="Gatoarisco: tienda de pines, stickers, parches, ropa y llaveros. Visitar la tienda."></a>
   <a href="https://github.com/miguejpaezb/eggchecker"><img src="assets/web/p-eggchecker.svg" width="49%" alt="EggChecker: gestión avícola, proyecto SENA ADSO. Ver repositorio."></a>
 </p>
 
